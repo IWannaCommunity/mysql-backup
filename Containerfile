@@ -18,7 +18,7 @@ WORKDIR /root/
 
 RUN echo -e "[gemfury-nushell]\nname=Gemfury Nushell Repo\nbaseurl=https://yum.fury.io/nushell/\nenabled=1\ngpgcheck=0\ngpgkey=https://yum.fury.io/nushell/gpg.key" | tee /etc/yum.repos.d/fury-nushell.repo
 
-RUN dnf install -y wget-1.24.5-8 nushell-0.117.0-1 epel-release-10 zstd-1.5.5
+RUN dnf install -y wget-1.24.5 nushell-0.117.0 epel-release-10 zstd-1.5.5
 RUN dnf install -y rclone-1.72.2
 
 RUN wget https://github.com/mydumper/mydumper/releases/download/v0.20.1-1/mydumper-0.20.1-1.el9.aarch64.rpm -O mydumper.rpm && dnf install -y ./mydumper.rpm && rm -y ./mydumper.rpm
