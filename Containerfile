@@ -1,6 +1,6 @@
 FROM almalinux:10-kitten-20261114
 
-ARG TARGETARCH
+RUN ARCH=$(uname -m)
 
 ENV MYSQL_USER=
 ENV MYSQL_PASS=
