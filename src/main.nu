@@ -11,6 +11,6 @@ zstd --version | save /var/backups/mysql/.__ZSTD.META
 
 rclone config create S3_DESTINATION s3 provider=$"($env.S3_PROVIDER)" access_key_id=$"($env.S3_ACCESS_KEY)" secret_access_key=$"($env.S3_SECRET_KEY)" endpoint=$"($env.S3_ENDPOINT)" acl=private region=$"($env.S3_REGION)" --non-interactive;
 
-rclone copy --verbose --checksum --bwlimit 2M --transfers 1 --checkers 2 --s3-upload-concurrency 1 --retries 10 --low-level-retries 20 /var/backups/mysql $"S3_DESTINATION:$($env.S3_BUCKET):$($backup_time)";
+rclone copy --verbose --checksum --bwlimit 2M --transfers 1 --checkers 2 --s3-upload-concurrency 1 --retries 10 --low-level-retries 20 /var/backups/mysql $"S3_DESTINATION:($env.S3_BUCKET):($backup_time)";
 
 rclone check --verbose --download /var/backups/mysql $"S3_DESTINATION:($env.S3_BUCKET):($backup_time)";
