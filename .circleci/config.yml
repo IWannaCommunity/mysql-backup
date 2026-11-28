@@ -1,0 +1,44 @@
+version: 2.1
+
+executors:
+  linux-minimal:
+    working_directory: /tmp/workspace
+    docker:
+      - image: alpine:3.10.9
+  node:
+    working_directory: /tmp/int_tests
+    machine:
+        image: ubuntu-2204:2022.10.2
+  docker:
+    working_directory: /tmp/workspace
+    docker:
+      - image: docker:20.10.1
+
+jobs:
+    docker:
+        executor: docker
+        steps:
+            - checkout
+            - setup_remote_docker:
+                version: 20.10.24
+            - run:
+                name: Build
+                command: |
+                    apk add --no-cache git
+                    git fetch --tags
+                    docker build -t app .
+            - run:
+                name: Publish Latest & Tagged
+                command: |
+                    echo $CONTAINER_REGISTRY_PASS | docker login ghcr.io -u $CONTAINER_REGISTRY_USER --password-stdin
+                    docker tag app $CONTAINER_REGISTRY_URL/$CONTAINER_REGISTRY/mysql-backup:latest
+                    docker push $CONTAINER_REGISTRY_URL/$CONTAINER_REGISTRY/mysql-backup:latest
+                    docker tag app $CONTAINER_REGISTRY_URL/$CONTAINER_REGISTRY/mysql-backup:$(git describe --tags --abbrev=0)
+                    docker push $CONTAINER_REGISTRY_URL/$CONTAINER_REGISTRY/mysql-backup:$(git describe --tags --abbrev=0)
+                            
+workflows:
+    version: 2.0
+    cicd:
+        jobs:
+            - docker:
+                name: Build & Publish
