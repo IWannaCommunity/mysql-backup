@@ -1,5 +1,7 @@
 FROM almalinux:10-kitten-20261114
 
+LABEL org.opencontainers.image.source https://github.com/IWannaCommunity/mysql-backup
+
 ARG TARGETARCH
 RUN ARCH=$(uname -m)
 
