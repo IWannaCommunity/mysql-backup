@@ -23,7 +23,7 @@ RUN echo -e "[gemfury-nushell]\nname=Gemfury Nushell Repo\nbaseurl=https://yum.f
 RUN dnf install -y wget-1.24.5 nushell-0.117.0 epel-release-10 zstd-1.5.5
 RUN dnf install -y rclone-1.75.2
 
-RUN wget https://github.com/mydumper/mydumper/releases/download/v0.20.1-1/mydumper-0.20.1-1.el9.$TARGETARCH.rpm -O mydumper.rpm && dnf install -y ./mydumper.rpm && rm --force ./mydumper.rpm
+RUN wget https://github.com/mydumper/mydumper/releases/download/v0.20.1-1/mydumper-0.20.1-1.el9.$ARCH.rpm -O mydumper.rpm && dnf install -y ./mydumper.rpm && rm --force ./mydumper.rpm
 
 ENTRYPOINT ["/usr/bin/nu", "main.nu"]
 CMD [""]
